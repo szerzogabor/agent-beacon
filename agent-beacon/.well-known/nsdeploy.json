@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_beacon",
+      "front_man": "beacon_concierge",
+      "aliases": [
+        "agent_beacon",
+        "beacon_concierge"
+      ],
+      "url": "agent_beacon"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

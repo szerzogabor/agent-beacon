@@ -1,0 +1,77 @@
+{
+  "networks": [
+    {
+      "name": "agent_beacon",
+      "front_man": "beacon_concierge",
+      "hocon": "./agent_beacon.network.json",
+      "network_json": "agent_beacon.network.json",
+      "description": "Discover Open Agentic Websites, run live MVP Spec 0.3 trust & conformance audits, and generate verified peer-linking configs (allowed_peers, links.json, HOCON).",
+      "sample_queries": [
+        "Which verified sites have a closed peer policy and a trust score above 90?",
+        "Audit QuickShop Beta and explain why its trust score is low.",
+        "Add CivicTransit and OpenGrant to my Peer Bundle and show the links.json config.",
+        "How do I safely link two Open Agentic Websites together?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local actions and user-initiated manifest audits; only contacts approved peer sites when explicitly configured."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_beacon",
+    "front_man": "beacon_concierge",
+    "available": false,
+    "reason": "Static Open Agentic Website bundle; runs fully in the visitor's browser."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_beacon",
+        "front_man": "beacon_concierge",
+        "aliases": [
+          "agent_beacon",
+          "beacon_concierge"
+        ],
+        "url": "agent_beacon"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_directory_state",
+      "search_sites",
+      "inspect_site",
+      "manage_peer_bundle",
+      "publish_directory_listing",
+      "export_integration_pack"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agent_beacon"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

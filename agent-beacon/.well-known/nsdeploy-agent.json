@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agent_beacon",
+  "front_man": "beacon_concierge",
+  "available": false,
+  "reason": "Static Open Agentic Website bundle; runs fully in the visitor's browser."
+}

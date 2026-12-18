@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentBeacon — Open Agentic Web Directory, Trust Auditor &amp; Peer Workbench</title>
+  <meta name="description" content="Discover Open Agentic Websites, audit live agent-manifest.json files against MVP Spec 0.3, and generate safe peer-linking configs directly in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>AgentBeacon</span>
+        <span class="spec-badge">OAW MVP 0.3</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#directory">Directory</a>
+        <a href="#auditor">Live Auditor</a>
+        <a href="#workbench">Peer Workbench</a>
+        <a href="#submit">Register Site</a>
+        <a href="#assistant" class="nav-cta">AI Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Open Agentic Web Challenge · 100% Browser-Native · Zero Backend</p>
+        <h1>Discover, Audit &amp; Safely Link Open Agentic Websites.</h1>
+        <p class="hero-lead">
+          AgentBeacon is an open-source directory, live MVP Spec 0.3 trust &amp; conformance auditor,
+          and peer-linking workbench. Inspect any site's <code>agent-manifest.json</code> in your browser,
+          compare peer policies, and export verified <code>links.json</code> &amp; HOCON configs — or let our
+          4-agent browser concierge do it with you.
+        </p>
+        <div class="hero-actions">
+          <a href="#auditor" class="btn btn-primary">Audit a Live Site URL</a>
+          <a href="#workbench" class="btn btn-secondary">Open Peer Workbench</a>
+          <a href="#assistant" class="btn btn-ghost">Chat with 4-Agent Concierge ↓</a>
+        </div>
+
+        <div class="kpi-grid" aria-label="Directory summary statistics">
+          <div class="kpi-card">
+            <span class="kpi-label">Indexed Agentic Sites</span>
+            <strong id="stat-sites" class="kpi-val">8</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Verified (Score ≥ 80)</span>
+            <strong id="stat-verified" class="kpi-val">7</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Average Trust Score</span>
+            <strong id="stat-avg" class="kpi-val">90/100</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Selected Peer Bundle</span>
+            <strong id="stat-bundle" class="kpi-val">2</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Open Agentic Web Directory</h2>
+            <p>Browse conforming agentic websites, compare peer policies and exposed actions, and add trusted peers to your bundle.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Filter agentic sites">
+          <input id="dir-search" type="search" placeholder="Search by name, capability, action, or tag…" aria-label="Search sites" />
+          <select id="dir-category" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <select id="dir-policy" aria-label="Filter by peer policy">
+            <option value="all">Any peer policy</option>
+            <option value="closed">Closed (strict allowlist)</option>
+            <option value="open">Open</option>
+            <option value="missing">Missing policy</option>
+          </select>
+          <select id="dir-min-score" aria-label="Minimum trust score">
+            <option value="0">Any trust score</option>
+            <option value="90">Score ≥ 90 (Grade A)</option>
+            <option value="80">Score ≥ 80 (Verified)</option>
+            <option value="60">Score ≥ 60</option>
+          </select>
+        </div>
+
+        <div id="directory-grid" class="directory-grid"></div>
+      </div>
+    </section>
+
+    <section id="auditor" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Live Spec 0.3 Trust &amp; Conformance Auditor</h2>
+            <p>Powered by our reusable zero-dependency <code>oaw-trust-sdk.js</code> module. Fetches <code>agent-manifest.json</code> directly from your browser, verifies CORS, and scores 6 trust dimensions.</p>
+          </div>
+        </div>
+
+        <form id="audit-form" class="audit-form">
+          <input id="audit-url-input" type="url" placeholder="https://your-agentic-site.example/" aria-label="Open Agentic Website URL to audit" required />
+          <button type="submit" class="btn btn-primary">Run Live Audit</button>
+          <button type="button" id="audit-self-btn" class="btn btn-secondary">Self-Audit This Site</button>
+        </form>
+
+        <div id="audit-output" class="audit-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Peer Integration Workbench</h2>
+            <p>Turn shortlisted peers into spec-conformant <code>allowed_peers</code>, <code>links.json</code>, and HOCON <code>link_labels</code> snippets.</p>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="workbench-left">
+            <label class="field-label" for="local-network-name">Your local network name</label>
+            <input id="local-network-name" type="text" value="my_agent_site" />
+
+            <h3>Selected Peers</h3>
+            <ul id="bundle-list" class="bundle-list"></ul>
+
+            <div class="workbench-actions">
+              <button type="button" id="export-pack-btn" class="btn btn-primary">Download peer-integration-pack.json</button>
+              <button type="button" id="clear-bundle-btn" class="btn btn-ghost">Clear Bundle</button>
+            </div>
+          </div>
+
+          <div class="workbench-right">
+            <div class="snippet-card">
+              <div class="snippet-head">
+                <span>1. agent-manifest.json (peer policy)</span>
+                <button type="button" class="btn-mini" data-copy-target="snippet-manifest">Copy</button>
+              </div>
+              <pre><code id="snippet-manifest"></code></pre>
+            </div>
+
+            <div class="snippet-card">
+              <div class="snippet-head">
+                <span>2. links.json (nsdeploy-link/v1)</span>
+                <button type="button" class="btn-mini" data-copy-target="snippet-links">Copy</button>
+              </div>
+              <pre><code id="snippet-links"></code></pre>
+            </div>
+
+            <div class="snippet-card">
+              <div class="snippet-head">
+                <span>3. HOCON link_labels &amp; tools</span>
+                <button type="button" class="btn-mini" data-copy-target="snippet-hocon">Copy</button>
+              </div>
+              <pre><code id="snippet-hocon"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Register an Open Agentic Website (Local Directory)</h2>
+            <p>Validate and add a new site to your browser's local AgentBeacon directory. Both this form and the AI assistant use the same validation and version-check rules.</p>
+          </div>
+        </div>
+
+        <form id="publish-form" class="publish-form">
+          <div class="form-grid">
+            <label>
+              <span>Site Name</span>
+              <input name="name" type="text" placeholder="e.g. Alpine Trail Planner" required />
+            </label>
+            <label>
+              <span>Origin URL</span>
+              <input name="origin" type="url" placeholder="https://trails.example.org" required />
+            </label>
+            <label>
+              <span>Network Name</span>
+              <input name="networkName" type="text" placeholder="alpine_trail_planner" required />
+            </label>
+            <label>
+              <span>Front Agent</span>
+              <input name="frontAgent" type="text" placeholder="trail_concierge" required />
+            </label>
+            <label>
+              <span>Category</span>
+              <select name="category">
+                <option value="Developer Tools">Developer Tools</option>
+                <option value="Travel & Hospitality">Travel &amp; Hospitality</option>
+                <option value="Food & Commerce">Food &amp; Commerce</option>
+                <option value="Public Services">Public Services</option>
+                <option value="Open Science">Open Science</option>
+                <option value="Finance & Ops">Finance &amp; Ops</option>
+              </select>
+            </label>
+            <label>
+              <span>Peer Policy Mode</span>
+              <select name="peerPolicyMode">
+                <option value="closed">closed (recommended)</option>
+                <option value="open">open</option>
+              </select>
+            </label>
+          </div>
+          <label class="full-width">
+            <span>Short Capability Summary</span>
+            <input name="summary" type="text" placeholder="Describe what visitor tasks and peer actions this agentic website supports…" required />
+          </label>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary">Validate &amp; Add to Directory</button>
+            <p id="publish-feedback" class="form-feedback" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+      <div class="container">
+        <h2 id="assistant-heading">Ask AgentBeacon (4-Agent Browser Runtime)</h2>
+        <p class="assistant-lead">
+          Powered by the official Open Agentic Web browser runtime with 4 specialized agents:
+          <strong>beacon_concierge</strong>, <strong>discovery_scout</strong>, <strong>trust_auditor</strong>, and <strong>integration_architect</strong>.
+        </p>
+        <p class="assistant-note">
+          Your messages and this page's data go only to the LLM provider you configure in AI model settings below (BYOK).
+          You explicitly confirm any irreversible action before it runs.
+        </p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>AgentBeacon</strong> · Open-source MIT entry for the Cognizant Open Agentic Web Challenge.
+        Reusable library: <a href="oaw-trust-sdk.js">oaw-trust-sdk.js</a> ·
+        Manifest: <a href="agent-manifest.json">agent-manifest.json</a> ·
+        Network: <a href="agent_beacon.network.json">agent_beacon.network.json</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
