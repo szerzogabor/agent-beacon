@@ -50,3 +50,11 @@ We extracted the entire audit & peer-link generator into **`oaw-trust-sdk.js`**,
 ## Manual Steps for Gábor to Deploy & Submit
 1. **Host publicly on HTTPS (free, ~2 min)**: Approve pushing `/workspace/ai-hackathon/` to a new public GitHub repo (e.g. `szerzogabor/agent-beacon`) and enable **GitHub Pages** (or deploy `agent-beacon/` to Vercel) so the site is live on `https://`.
 2. **Record & submit (~10 min)**: Record a <2-minute screen capture with your voice following the script above, upload to YouTube (Public), take 2–3 screenshots, and submit the form on https://cognizant-agenticweb.devpost.com/ before **Jan 11, 2027 17:00 CET**.
+
+---
+
+## Live Links
+- **GitHub repo (MIT)**: https://github.com/szerzogabor/agent-beacon
+- **Live Open Agentic Website (HTTPS, GitHub Pages)**: https://szerzogabor.github.io/agent-beacon/
+- **Manifest**: https://szerzogabor.github.io/agent-beacon/agent-manifest.json
+- **Network**: https://szerzogabor.github.io/agent-beacon/agent_beacon.network.json
